@@ -31,6 +31,14 @@ target 'Runner' do
   use_modular_headers!
 
   flutter_install_all_ios_pods File.dirname(File.realpath(__FILE__))
+
+  # ITMS-91061: эти нативные поды тянутся транзитивно через file_picker БЕЗ указания
+  # версии и замерзали на версиях без PrivacyInfo.xcprivacy (4.3.4 / 0.0.17 / 5.4.4),
+  # из-за чего App Store отклонял бинарник. Принудительно поднимаем до версий, в которых
+  # мейнтейнеры добавили privacy-манифест.
+  pod 'DKImagePickerController', '>= 4.3.9'
+  pod 'DKPhotoGallery', '>= 0.0.19'
+  pod 'SwiftyGif', '>= 5.4.5'
 end
 
 post_install do |installer|
